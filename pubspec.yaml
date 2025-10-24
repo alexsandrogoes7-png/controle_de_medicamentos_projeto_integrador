@@ -1,0 +1,65 @@
+name: controle_de_medicamentos_novo
+description: "Aplicativo de controle e lembrete de medicamentos."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Gerenciamento de estado e navegação
+  get: ^4.7.2
+
+  # Banco de dados local (Hive CE)
+  hive_ce_flutter: ^2.3.1
+
+  # Notificações locais
+  flutter_local_notifications: ^19.4.0
+
+  # Timezone e localização de fuso horário
+  timezone: ^0.10.1
+  flutter_timezone: ^4.1.1
+
+  # Permissões do sistema
+  permission_handler: ^12.0.1
+
+  # Ícones estilo iOS
+  cupertino_icons: ^1.0.8
+
+  uuid: ^4.5.1
+
+  # Armazenamento local simples (SharedPreferences)
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.9
+  hive_ce_generator: ^1.9.3
+
+  # Gerador de ícones do app
+  flutter_launcher_icons: ^0.14.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icon/app_icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+
+fonts:
+  - family: Poppins
+    fonts:
+      - asset: assets/fonts/Poppins-Regular.ttf
+      - asset: assets/fonts/Poppins-Bold.ttf
+        weight: 700

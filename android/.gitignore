@@ -1,0 +1,15 @@
+# Flutter/Dart/Pub
+.dart_tool/
+.packages
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+build/
+.idea/
+*.iml
+*.log
+*.lock
+*.apk
+*.aab
+*.keystore
