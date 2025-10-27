@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 import '../models/medication.dart';
 import '../services/storage_service.dart';
-import '../services/notification_service.dart';
+import '../main.dart'; // Importa o notificationService global
 
 class AddMedicationScreen extends StatefulWidget {
   const AddMedicationScreen({super.key});
+
   @override
   State<AddMedicationScreen> createState() => _AddMedicationScreenState();
 }
 
 class _AddMedicationScreenState extends State<AddMedicationScreen> {
   final _nameController = TextEditingController();
+  final _quantityController = TextEditingController(text: '1');
   TimeOfDay _time = TimeOfDay.now();
+  String _selectedUnit = 'comprimido';
+
   final StorageService _storage = StorageService();
+
+  final List<String> _units = ['comprimido', 'mL', 'cápsula'];
 
   Future<void> _pickTime() async {
     final t = await showTimePicker(
@@ -44,25 +50,28 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
       return;
     }
 
+    double quantidade = double.tryParse(_quantityController.text) ?? 1.0;
+    if (quantidade <= 0) quantidade = 1.0;
+
     final meds = await _storage.load();
     final med = Medication(
       id: const Uuid().v4(),
       name: _nameController.text.trim(),
       hour: _time.hour,
       minute: _time.minute,
+      unidade: _selectedUnit,
+      quantidade: quantidade,
     );
     meds.add(med);
     await _storage.save(meds);
 
     Navigator.pop(context, true);
 
-    final notif = NotificationService();
-    await notif.init();
-    await notif.requestAndroidPermissions();
-    await notif.scheduleDailyNotification(
+    // Agenda notificação diária
+    await notificationService.scheduleDailyNotification(
       id: med.id.hashCode,
       title: 'Hora do remédio',
-      body: med.name,
+      body: 'Hora de tomar ${med.quantidade} ${med.unidade} de ${med.name}',
       time: TimeOfDay(hour: med.hour, minute: med.minute),
     );
   }
@@ -89,6 +98,7 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Nome do remédio
             TextField(
               controller: _nameController,
               style: const TextStyle(fontFamily: 'Poppins', fontSize: 18),
@@ -103,6 +113,53 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
               ),
             ),
             const SizedBox(height: 20),
+
+            // Quantidade e unidade
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _quantityController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    style: const TextStyle(fontFamily: 'Poppins', fontSize: 16),
+                    decoration: InputDecoration(
+                      labelText: 'Quantidade',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: _selectedUnit,
+                    items: _units
+                        .map((unit) => DropdownMenuItem(
+                              value: unit,
+                              child: Text(unit, style: const TextStyle(fontFamily: 'Poppins')),
+                            ))
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) setState(() => _selectedUnit = v);
+                    },
+                    decoration: InputDecoration(
+                      labelText: 'Unidade',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // Hora
             Row(
               children: [
                 Text(
@@ -124,6 +181,8 @@ class _AddMedicationScreenState extends State<AddMedicationScreen> {
               ],
             ),
             const SizedBox(height: 30),
+
+            // Botão salvar
             ElevatedButton(
               onPressed: _save,
               style: ElevatedButton.styleFrom(
