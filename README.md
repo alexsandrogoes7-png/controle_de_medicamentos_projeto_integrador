@@ -25,7 +25,7 @@ flutter_local_notifications (Scheduling Alerts)
 ⚠️ Technical Challenges & Current Status
 The project is currently in the final testing phase (Week 7). The team's primary technical challenge is notification scheduling.
 
-Technical Note: This is a common issue in the Flutter/Android ecosystem due to strict system permissions and lifecycle states (such as Doze Mode), which can prevent scheduled notifications from triggering while the app is in the background or the device is in power-saving mode. We are currently working on implementing exact alarms to mitigate this behavior.
+Technical Note: The primary technical challenge identified in the final phase of the project (Week 7) is the implementation of notification scheduling logic. While instant notifications are fully operational, scheduling alerts for future times presents inconsistencies when registering them with the OS Alarm Manager. The team is currently focused on proper Timezone initialization and reviewing high-precision alarm permissions, which are essential for the system to correctly recognize and store the schedules requested by the app.
 
 👥 Equipe / Team
 Ariéli Nazário
@@ -62,4 +62,4 @@ flutter_local_notifications (Agendamento de Alertas)
 ⚠️ Desafios Técnicos e Status Atual
 Atualmente, o projeto encontra-se na fase final de testes (Semana 7). O maior desafio identificado pela equipe técnica é o agendamento das notificações.
 
-Nota Técnica: Este é um problema comum no ecossistema Flutter/Android devido às rígidas permissões do sistema e aos ciclos de vida (como o Doze Mode), que podem impedir que notificações agendadas disparem enquanto o aplicativo está em segundo plano ou o aparelho está em economia de energia. Estamos trabalhando na implementação de alarmes de alta precisão (exact alarms) para mitigar esse comportamento.
+Nota Técnica: O principal desafio técnico identificado na reta final do projeto (Semana 7) é a implementação da lógica de agendamento de notificações. Embora o envio de notificações instantâneas esteja funcional, o agendamento para horários futuros apresenta inconsistências no registro junto ao Alarm Manager do sistema operacional. O foco atual da equipe está na correta inicialização de fusos horários (Timezones) e na revisão das permissões de alarmes de alta precisão, essenciais para que o sistema reconheça e armazene o agendamento solicitado pelo aplicativo.
